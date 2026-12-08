@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gedung Serbaguna Lampung - Sewa Gedung dan Aula</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="header">
+  <a class="logo" href="#" onclick="bukaHalaman('beranda'); return false;">Aula<span>Kita</span></a>
+  <button class="burger" id="tombolMenu" aria-label="Buka menu">&#9776;</button>
+  <nav id="menu" class="menu">
+    <a href="#" data-hal="beranda" class="aktif">Beranda</a>
+    <div class="dropdown">
+      <a href="#" data-hal="katalog" id="menuKatalog">Katalog &#9662;</a>
+      <div class="submenu" id="submenu">
+        <a href="#" data-kat="Semua">Semua ruang</a>
+        <a href="#" data-kat="Aula">Aula</a>
+        <a href="#" data-kat="Ruang Rapat">Ruang Rapat</a>
+        <a href="#" data-kat="Ruang Terbuka">Ruang Terbuka</a>
+      </div>
+    </div>
+    <a href="#" data-hal="form">Form</a>
+    <a href="#" data-hal="data">Data</a>
+    <a href="#" data-hal="info">Info</a>
+    <a href="#" class="tombol-ajak" id="ajakHeader">Sewa sekarang</a>
+    <button class="gelap-btn" id="tombolGelap" type="button">Mode gelap</button>
+  </nav>
+</header>
+
+<main>
+
+<!-- HALAMAN 1: BERANDA -->
+<section id="beranda">
+  <div class="hero">
+    <div class="hero-teks">
+      <p id="sapaan" class="sapaan"></p>
+      <h1>Sewa aula untuk acara apa saja, tanpa ribet.</h1>
+      <p>Pilih ruang, tentukan jam, dan lihat total biayanya langsung. Cocok untuk pernikahan, seminar, rapat, dan arisan.</p>
+      <button class="btn" id="ajakHero" type="button">Pesan ruang sekarang</button>
+    </div>
+    <div class="hero-gambar">
+      <svg viewBox="0 0 320 240" role="img" aria-label="Ilustrasi gedung aula">
+        <rect x="20" y="120" width="280" height="100" rx="6" fill="#0f766e"/>
+        <polygon points="10,120 160,40 310,120" fill="#134e4a"/>
+        <rect x="135" y="150" width="50" height="70" rx="4" fill="#fef3c7"/>
+        <rect x="45" y="145" width="50" height="40" rx="3" fill="#99f6e4"/>
+        <rect x="225" y="145" width="50" height="40" rx="3" fill="#99f6e4"/>
+        <circle cx="160" cy="95" r="14" fill="#fef3c7"/>
+        <rect x="0" y="220" width="320" height="8" fill="#5eead4"/>
+      </svg>
+    </div>
+  </div>
+
+  <h2 class="judul">Cara memesan</h2>
+  <div class="langkah">
+    <div class="kotak"><span class="no">1</span><h3>Pilih ruang</h3><p>Lihat daftar ruang di Katalog lalu tekan Pilih.</p></div>
+    <div class="kotak"><span class="no">2</span><h3>Isi form</h3><p>Isi nama, tanggal, durasi, dan layanan tambahan.</p></div>
+    <div class="kotak"><span class="no">3</span><h3>Lihat data</h3><p>Pesanan Anda tampil di tabel pesanan.</p></div>
+  </div>
+</section>
+
+<!-- HALAMAN 2: KATALOG -->
+<section id="katalog" class="tersembunyi">
+  <h2 class="judul">Katalog ruang</h2>
+  <div class="alat">
+    <input type="search" id="cari" placeholder="Cari nama ruang">
+    <div class="pil" id="pilFilter"></div>
+  </div>
+  <p class="keterangan" id="ketKatalog"></p>
+  <div class="tabel-bungkus">
+    <table>
+      <thead><tr><th>Ruang</th><th>Kategori</th><th>Kapasitas</th><th>Tarif per jam</th><th></th></tr></thead>
+      <tbody id="isiKatalog"></tbody>
+    </table>
+  </div>
+</section>
+
+<!-- HALAMAN 3: FORM -->
+<section id="form" class="tersembunyi">
+  <h2 class="judul">Form pemesanan</h2>
+  <div class="form-grid">
+    <div class="form-kolom">
+      <label for="nama">Nama penyewa</label>
+      <input type="text" id="nama" placeholder="Contoh: Budi Santoso">
+      <p class="galat" id="galatNama"></p>
+
+      <label for="tanggal">Tanggal acara</label>
+      <input type="date" id="tanggal">
+      <p class="galat" id="galatTanggal"></p>
+
+      <label for="ruang">Ruang</label>
+      <select id="ruang"></select>
+      <p class="galat" id="galatRuang"></p>
+
+      <label for="durasi">Durasi (jam)</label>
+      <input type="number" id="durasi" min="1" max="12" value="4">
+      <p class="galat" id="galatDurasi"></p>
+
+      <fieldset>
+        <legend>Jenis acara</legend>
+        <label class="inline"><input type="radio" name="acara" value="Pernikahan" checked> Pernikahan</label>
+        <label class="inline"><input type="radio" name="acara" value="Seminar"> Seminar</label>
+        <label class="inline"><input type="radio" name="acara" value="Rapat"> Rapat</label>
+      </fieldset>
+
+      <fieldset>
+        <legend>Layanan tambahan</legend>
+        <label class="inline"><input type="checkbox" id="sound"> Sound system (Rp 300.000)</label>
+        <label class="inline"><input type="checkbox" id="bersih"> Jasa kebersihan (Rp 150.000)</label>
+      </fieldset>
+    </div>
+
+    <div class="rincian">
+      <h3>Rincian biaya</h3>
+      <dl>
+        <dt>Sewa ruang</dt><dd id="rSewa">Rp 0</dd>
+        <dt>Sound system</dt><dd id="rSound">Rp 0</dd>
+        <dt>Jasa kebersihan</dt><dd id="rBersih">Rp 0</dd>
+        <dt>Diskon</dt><dd id="rDiskon">Rp 0</dd>
+        <dt class="total">Total</dt><dd class="total" id="rTotal">Rp 0</dd>
+      </dl>
+      <p class="catatan">Diskon 10% untuk sewa 8 jam atau lebih.</p>
+      <button class="btn" id="kirim" type="button">Pesan ruang</button>
+      <div id="sukses" class="sukses tersembunyi">
+        <p id="pesanSukses"></p>
+        <button class="btn btn-sekunder" id="lihatData" type="button">Lihat data</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HALAMAN 4: DATA -->
+<section id="data" class="tersembunyi">
+  <h2 class="judul">Data pesanan</h2>
+  <p class="keterangan" id="ringkasan"></p>
+  <div class="tabel-bungkus">
+    <table>
+      <thead><tr><th>Penyewa</th><th>Ruang</th><th>Tanggal</th><th>Durasi</th><th>Total</th><th></th></tr></thead>
+      <tbody id="isiData"></tbody>
+    </table>
+  </div>
+  <p class="kosong tersembunyi" id="kosong">Belum ada pesanan. Buka halaman Form untuk memesan ruang.</p>
+</section>
+
+<!-- HALAMAN 5: INFO -->
+<section id="info" class="tersembunyi">
+  <h2 class="judul">Tentang AulaKita</h2>
+  <p>AulaKita adalah layanan penyewaan gedung dan aula di Bandar Lampung untuk berbagai acara keluarga, kantor, dan komunitas.</p>
+  <div class="info-grid">
+    <div class="kotak"><h3>Jam buka</h3><p>Senin sampai Sabtu, 08.00 sampai 21.00 WIB<br>Minggu, 09.00 sampai 17.00 WIB</p></div>
+    <div class="kotak"><h3>Kontak</h3><p>Telepon: 0812-0000-0000<br>Email: halo@aulakita.example<br>Alamat: Bandar Lampung</p></div>
+  </div>
+  <h3>Pertanyaan umum</h3>
+  <div class="faq">
+    <button class="faq-tanya" type="button">Berapa lama pemesanan bisa dibatalkan?</button>
+    <div class="faq-jawab tersembunyi">Pembatalan gratis paling lambat 3 hari sebelum tanggal acara.</div>
+    <button class="faq-tanya" type="button">Apakah tersedia parkir?</button>
+    <div class="faq-jawab tersembunyi">Ya, semua ruang memiliki area parkir bersama.</div>
+    <button class="faq-tanya" type="button">Bagaimana cara membayar?</button>
+    <div class="faq-jawab tersembunyi">Bayar uang muka 30% setelah pesanan dikonfirmasi, sisanya sebelum acara.</div>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <p>&copy; <span id="tahun"></span> AulaKita &middot; <span id="idMhs"></span></p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
